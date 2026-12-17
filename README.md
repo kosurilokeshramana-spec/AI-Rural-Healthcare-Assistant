@@ -2,7 +2,7 @@
 
 A lightweight, accessible website to help people in rural communities decide on a safe next step for finding care. It includes a non-diagnostic urgent-symptom guide, a local care search that opens Google Maps only when requested, and a checklist for preparing for a health visit.
 
-The care finder starts with Kakinada, Andhra Pradesh, and can search hospitals or clinics in other Andhra Pradesh towns and districts. It also includes a user-provided Maps search for Atharva Kerala Ayurveda.
+The care finder starts with Kakinada, Andhra Pradesh, and can search hospitals or clinics in other Andhra Pradesh towns and districts. A static directory groups current Google Maps suggestions into Ayurveda and general hospitals. It includes the user-provided Atharva Kerala Ayurveda location, clearly marked as not independently verified as an official or current address.
 
 The broader project vision includes AI-assisted symptom support, a healthcare chatbot, provider discovery, appointments, emergency assistance, and blood donor search. This release is a static first step; those live services are not connected.
 
@@ -34,6 +34,6 @@ Someone with permission to administer repository settings must enable Pages. Thi
 - If a person may be in immediate danger, contact local emergency services; do not wait for this website.
 - The guide's answers are handled in the browser and are not sent to a server. The site does not save them.
 - A care search is sent to Google Maps only after the visitor submits a place and follows the resulting link. The place/search terms are then shared with Google.
-- Hospital phone numbers are not provided or verified by this site. Visitors can review local Google Maps listings and use a listing's Call option if available; the site never sends alerts or calls automatically.
-- The Atharva Kerala Ayurveda location is user-provided and not independently verified; visitors should confirm the matching Maps listing before travelling or calling.
-- No live AI, emergency dispatch, provider directory, appointment booking, or donor matching is connected.
+- Directory phone numbers are copied from Google Maps listings that showed a number. They are not independently verified and can change; confirm details before relying on them. Call links only open the visitor's phone after an explicit tap. Other providers link to Maps to check for current details or a Call option.
+- The Atharva Kerala Ayurveda location is user-provided. A Maps result matched the business name and nearby area, but the address is not independently confirmed as official or current.
+- No live AI, emergency dispatch, provider verification, appointment booking, or donor matching is connected.
