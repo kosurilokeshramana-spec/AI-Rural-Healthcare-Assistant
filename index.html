@@ -100,8 +100,8 @@
               <svg viewBox="0 0 32 32" fill="none"><path d="M16 28s10-9.1 10-17a10 10 0 1 0-20 0c0 7.9 10 17 10 17Z" stroke="currentColor" stroke-width="2"/><circle cx="16" cy="11" r="3.5" stroke="currentColor" stroke-width="2"/></svg>
             </span>
             <span class="card-label">02 / LOCAL CARE</span>
-            <h3>Looking for a nearby clinic?</h3>
-            <p>Search a town or district in Google Maps when you're ready.</p>
+            <h3>Need to contact a nearby hospital?</h3>
+            <p>Review local listings and use a hospital's Call option if a number is available.</p>
             <span class="card-link">Explore local care <span aria-hidden="true">→</span></span>
           </a>
           <a class="help-card" href="#urgent-help">
@@ -154,21 +154,26 @@
         <div class="care-copy">
           <p class="eyebrow">Closer care, one search away</p>
           <h2>Find health services around you.</h2>
-          <p>Enter a town, village, or district to explore nearby clinics and health centres on Google Maps. Check opening hours and call ahead before travelling.</p>
+          <p>Search nearby hospitals, clinics, or health centres on Google Maps. Review a hospital listing and use its Call option if a number is available.</p>
           <form id="care-search" class="care-form">
+            <label for="care-kind">Type of service</label>
+            <select id="care-kind" name="kind" class="care-kind">
+              <option value="hospitals">Hospitals</option>
+              <option value="clinics and health centres">Clinics and health centres</option>
+            </select>
             <label for="care-place">Town, village, or district</label>
             <div class="search-control">
               <span aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
               </span>
               <input id="care-place" name="place" type="text" autocomplete="address-level2" placeholder="e.g. your nearest town" required maxlength="100">
-              <button class="button button-primary" type="submit">Search</button>
+              <button class="button button-primary" type="submit">Search listings</button>
             </div>
-            <p class="search-privacy">Your search opens Google Maps only after you choose the link below. The place you enter will be shared with Google.</p>
+            <p class="search-privacy">Your search opens Google Maps only after you choose the link below. The place you enter will be shared with Google. Numbers and Call options come from individual listings, not this site.</p>
           </form>
           <div id="map-result" class="map-result" aria-live="polite" hidden>
-            <span>Ready when you are.</span>
-            <a id="map-link" href="#" target="_blank" rel="noopener noreferrer">Open health service results in Google Maps <span aria-hidden="true">↗</span></a>
+            <span>Choose a hospital listing and use its Call option if a phone number is available.</span>
+            <a id="map-link" href="#" target="_blank" rel="noopener noreferrer">Open nearby hospital listings in Google Maps <span aria-hidden="true">↗</span></a>
           </div>
         </div>
         <div class="care-art" aria-hidden="true">
@@ -192,6 +197,8 @@
             <p class="eyebrow">Please don't wait for online help</p>
             <h2>Is someone in immediate danger?</h2>
             <p>Call your local emergency number now, or ask someone nearby to contact emergency services. Stay with the person if it is safe to do so and follow the dispatcher’s instructions.</p>
+            <p class="urgent-followup">For non-emergency hospital enquiries, search a local listing and call it directly if a number is available.</p>
+            <a class="button button-secondary urgent-hospital-link" href="#find-care">Find nearby hospitals <span aria-hidden="true">→</span></a>
           </div>
           <span class="urgent-tag">IMMEDIATE HELP<br>FROM PEOPLE NEAR YOU</span>
         </div>

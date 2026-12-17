@@ -30,9 +30,11 @@ resetCheck.addEventListener("click", () => {
 });
 
 const careSearch = document.querySelector("#care-search");
+const careKind = document.querySelector("#care-kind");
 const carePlace = document.querySelector("#care-place");
 const mapResult = document.querySelector("#map-result");
 const mapLink = document.querySelector("#map-link");
+const mapMessage = mapResult.querySelector("span");
 
 careSearch.addEventListener("submit", (event) => {
   event.preventDefault();
@@ -43,8 +45,16 @@ careSearch.addEventListener("submit", (event) => {
     return;
   }
 
-  const query = `health clinics and health centres near ${place}`;
+  const service = careKind.value;
+  const isHospitalSearch = service === "hospitals";
+  const query = `${service} near ${place}`;
   mapLink.href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
+  mapMessage.textContent = isHospitalSearch
+    ? "Choose a hospital listing and use its Call option if a phone number is available."
+    : "Review the listing details and call ahead before travelling.";
+  mapLink.firstChild.textContent = isHospitalSearch
+    ? "Open nearby hospital listings in Google Maps "
+    : "Open nearby clinics and health centres in Google Maps ";
   mapResult.hidden = false;
   mapLink.focus();
 });

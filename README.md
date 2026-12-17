@@ -32,4 +32,5 @@ Someone with permission to administer repository settings must enable Pages. Thi
 - If a person may be in immediate danger, contact local emergency services; do not wait for this website.
 - The guide's answers are handled in the browser and are not sent to a server. The site does not save them.
 - A care search is sent to Google Maps only after the visitor submits a place and follows the resulting link. The place/search terms are then shared with Google.
+- Hospital phone numbers are not provided or verified by this site. Visitors can review local Google Maps listings and use a listing's Call option if available; the site never sends alerts or calls automatically.
 - No live AI, emergency dispatch, provider directory, appointment booking, or donor matching is connected.

@@ -705,6 +705,19 @@ h1 span {
   font-weight: 700;
 }
 
+.care-kind {
+  width: 100%;
+  min-height: 46px;
+  margin-bottom: 16px;
+  padding: 10px 12px;
+  border: 1px solid #dce1d9;
+  border-radius: 5px;
+  background: white;
+  color: var(--ink);
+  font: inherit;
+  font-size: 12px;
+}
+
 .search-control {
   display: flex;
   min-height: 53px;
@@ -982,11 +995,25 @@ h1 span {
   line-height: 1.2;
 }
 
-.urgent-copy > p:last-child {
+.urgent-copy > p:not(.eyebrow) {
   margin-bottom: 0;
   color: #715b55;
   font-size: 12px;
   line-height: 1.8;
+}
+
+.urgent-copy .urgent-followup {
+  margin-top: 12px;
+  font-size: 11px;
+}
+
+.urgent-hospital-link {
+  min-height: 41px;
+  margin-top: 12px;
+  padding: 8px 13px;
+  border-color: #dfc7be;
+  color: #714a42;
+  font-size: 11px;
 }
 
 .urgent-tag {
