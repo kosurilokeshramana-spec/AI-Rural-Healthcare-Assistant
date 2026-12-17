@@ -152,9 +152,9 @@
 
       <section class="section shell care-section" id="find-care">
         <div class="care-copy">
-          <p class="eyebrow">Closer care, one search away</p>
-          <h2>Find health services around you.</h2>
-          <p>Search nearby hospitals, clinics, or health centres on Google Maps. Review a hospital listing and use its Call option if a number is available.</p>
+          <p class="eyebrow">Andhra Pradesh · Local care</p>
+          <h2>Find hospitals and clinics near you.</h2>
+          <p>Search Kakinada or another Andhra Pradesh town or district on Google Maps. Listings can change and are not verified by this site.</p>
           <form id="care-search" class="care-form">
             <label for="care-kind">Type of service</label>
             <select id="care-kind" name="kind" class="care-kind">
@@ -166,7 +166,7 @@
               <span aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
               </span>
-              <input id="care-place" name="place" type="text" autocomplete="address-level2" placeholder="e.g. your nearest town" required maxlength="100">
+              <input id="care-place" name="place" type="text" autocomplete="address-level2" value="Kakinada, Andhra Pradesh" required maxlength="100">
               <button class="button button-primary" type="submit">Search listings</button>
             </div>
             <p class="search-privacy">Your search opens Google Maps only after you choose the link below. The place you enter will be shared with Google. Numbers and Call options come from individual listings, not this site.</p>
@@ -176,18 +176,21 @@
             <a id="map-link" href="#" target="_blank" rel="noopener noreferrer">Open nearby hospital listings in Google Maps <span aria-hidden="true">↗</span></a>
           </div>
         </div>
-        <div class="care-art" aria-hidden="true">
-          <div class="map-pin pin-one"><span></span></div>
-          <div class="map-pin pin-two"><span></span></div>
-          <div class="map-pin pin-three"><span></span></div>
-          <div class="map-road road-one"></div>
-          <div class="map-road road-two"></div>
-          <div class="map-road road-three"></div>
-          <div class="map-label label-one">YOUR COMMUNITY</div>
-          <div class="map-house house-one">+</div>
-          <div class="map-house house-two">+</div>
-          <div class="map-center"><span aria-hidden="true">✳</span><small>CARE</small></div>
-        </div>
+        <article class="provider-card" aria-labelledby="atharva-name">
+          <div class="provider-card-header">
+            <span class="provider-badge">USER-PROVIDED LOCATION</span>
+            <span class="provider-mark" aria-hidden="true">⌖</span>
+          </div>
+          <p class="eyebrow">KAKINADA · ANDHRA PRADESH</p>
+          <h3 id="atharva-name">Atharva Kerala Ayurveda</h3>
+          <div class="provider-address">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="10" r="2.4" stroke="currentColor" stroke-width="1.8"/></svg>
+            <address>Beside Sub-Registrar Office,<br>RTC Colony,<br>Kakinada, Andhra Pradesh</address>
+          </div>
+          <p class="provider-note">Location supplied by the site owner; the Maps listing matches the business name and nearby area, but this is not independently verified as an official or current address. Confirm details before travelling.</p>
+          <a class="button button-primary provider-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=Atharva%20Kerala%20Ayurveda%2C%20Beside%20Sub-Registrar%20Office%2C%20RTC%20Colony%2C%20Kakinada%2C%20Andhra%20Pradesh" target="_blank" rel="noopener noreferrer">View listing and call in Google Maps <span aria-hidden="true">↗</span></a>
+          <p class="provider-disclaimer">Google Maps shows a Call option when the listing provides a number. This site does not provide a phone number or place calls.</p>
+        </article>
       </section>
 
       <section class="urgent-section" id="urgent-help">
