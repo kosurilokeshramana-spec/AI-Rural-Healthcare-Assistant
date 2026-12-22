@@ -178,6 +178,69 @@ def feedback():
 def too_large(_error):
     return jsonify({"error": "Request is too large."}), 413
 
+# India-wide healthcare discovery using OpenStreetMap. Data coverage varies by locality.
+import math
+OVERPASS_URL=os.getenv("OVERPASS_URL","https://overpass-api.de/api/interpreter")
+NOMINATIM_URL=os.getenv("NOMINATIM_URL","https://nominatim.openstreetmap.org/search")
+OSM_HEADERS={"User-Agent":"SahaayaRuralHealthcareAssistant/1.0 (community healthcare discovery)"}
+CARE_FILTERS={
+"all":'nwr(around:{radius},{lat},{lon})[amenity~"^(hospital|clinic|doctors|pharmacy|blood_bank|laboratory)$"];nwr(around:{radius},{lat},{lon})[healthcare~"^(hospital|clinic|doctor|pharmacy|blood_donation|laboratory|centre)$"];nwr(around:{radius},{lat},{lon})[emergency=ambulance_station];',
+"government_hospital":'nwr(around:{radius},{lat},{lon})[amenity=hospital][operator:type=public];nwr(around:{radius},{lat},{lon})[amenity=hospital][operator~"(?i)(government|public|state|district)"];',
+"private_hospital":'nwr(around:{radius},{lat},{lon})[amenity=hospital][operator:type=private];',
+"phc_chc":'nwr(around:{radius},{lat},{lon})[healthcare=centre];nwr(around:{radius},{lat},{lon})[amenity~"^(clinic|doctors)$"][name~"(?i)(PHC|primary health|community health|CHC)"];',
+"clinic":'nwr(around:{radius},{lat},{lon})[amenity~"^(clinic|doctors)$"];nwr(around:{radius},{lat},{lon})[healthcare~"^(clinic|doctor)$"];',
+"pharmacy":'nwr(around:{radius},{lat},{lon})[amenity=pharmacy];nwr(around:{radius},{lat},{lon})[healthcare=pharmacy];',
+"blood_bank":'nwr(around:{radius},{lat},{lon})[amenity=blood_bank];nwr(around:{radius},{lat},{lon})[healthcare=blood_donation];',
+"diagnostic":'nwr(around:{radius},{lat},{lon})[amenity=laboratory];nwr(around:{radius},{lat},{lon})[healthcare=laboratory];',
+"ambulance":'nwr(around:{radius},{lat},{lon})[emergency=ambulance_station];nwr(around:{radius},{lat},{lon})[amenity=ambulance_station];'
+}
+def _distance_km(lat1,lon1,lat2,lon2):
+ p1,p2=math.radians(lat1),math.radians(lat2);dp=math.radians(lat2-lat1);dl=math.radians(lon2-lon1)
+ v=math.sin(dp/2)**2+math.cos(p1)*math.cos(p2)*math.sin(dl/2)**2
+ return 6371.0*2*math.atan2(math.sqrt(v),math.sqrt(1-v))
+@app.get("/api/geocode")
+def geocode():
+ query=request.args.get("q","").strip()
+ if not query or len(query)>180:return jsonify({"error":"Enter a valid Indian location or PIN code."}),400
+ try:
+  response=requests.get(NOMINATIM_URL,params={"q":query,"countrycodes":"in","format":"jsonv2","limit":5},headers=OSM_HEADERS,timeout=12)
+  response.raise_for_status();return jsonify({"results":response.json()})
+ except requests.RequestException:return jsonify({"error":"The location search service is temporarily unavailable."}),502
+@app.get("/api/nearby-care")
+def nearby_care():
+ try:lat=float(request.args.get("lat",""));lon=float(request.args.get("lon",""));radius=int(request.args.get("radius","25000"))
+ except (TypeError,ValueError):return jsonify({"error":"Valid latitude and longitude are required."}),400
+ if not(-90<=lat<=90 and -180<=lon<=180):return jsonify({"error":"Location coordinates are outside valid ranges."}),400
+ if radius not in(5000,10000,25000,50000):return jsonify({"error":"Choose a search radius of 5, 10, 25 or 50 km."}),400
+ category=request.args.get("category","all")
+ if category not in CARE_FILTERS:return jsonify({"error":"Unsupported healthcare category."}),400
+ query="[out:json][timeout:25];("+CARE_FILTERS[category].format(radius=radius,lat=lat,lon=lon)+");out center tags;"
+ try:
+  response=requests.post(OVERPASS_URL,data={"data":query},headers=OSM_HEADERS,timeout=35);response.raise_for_status();elements=response.json().get("elements",[])
+ except (requests.RequestException,ValueError):return jsonify({"error":"OpenStreetMap search is busy or unavailable. Please retry shortly."}),502
+ results=[];seen=set()
+ for element in elements:
+  tags=element.get("tags",{});point=element.get("center",element);item_lat=point.get("lat");item_lon=point.get("lon")
+  if item_lat is None or item_lon is None:continue
+  key=(element.get("type"),element.get("id"))
+  if key in seen:continue
+  seen.add(key);name=tags.get("name") or tags.get("official_name") or tags.get("operator")
+  if not name:continue
+  address=", ".join(filter(None,[tags.get("addr:housenumber"),tags.get("addr:street"),tags.get("addr:suburb"),tags.get("addr:city") or tags.get("addr:town") or tags.get("addr:village"),tags.get("addr:state"),tags.get("addr:postcode")]))
+  amenity=tags.get("amenity","");healthcare=tags.get("healthcare","");emergency=tags.get("emergency","")
+  if emergency=="ambulance_station":label="Ambulance service"
+  elif "blood" in amenity or "blood" in healthcare:label="Blood bank"
+  elif amenity=="pharmacy" or healthcare=="pharmacy":label="Pharmacy"
+  elif amenity=="hospital" or healthcare=="hospital":label="Hospital"
+  elif healthcare=="laboratory" or amenity=="laboratory":label="Diagnostic centre"
+  elif "centre" in healthcare or any(x in tags.get("name","").lower() for x in("phc","primary health","chc","community health")):label="PHC / CHC"
+  else:label="Clinic / doctor"
+  if category=="government_hospital" and label=="Hospital":label="Government hospital"
+  if category=="private_hospital" and label=="Hospital":label="Private hospital"
+  results.append({"name":name,"address":address or tags.get("addr:full") or "","phone":tags.get("phone") or tags.get("contact:phone") or "","opening_hours":tags.get("opening_hours") or "","category_label":label,"lat":float(item_lat),"lon":float(item_lon),"distance_km":_distance_km(lat,lon,float(item_lat),float(item_lon)),"source":"OpenStreetMap"})
+ results.sort(key=lambda item:item["distance_km"])
+ return jsonify({"results":results[:100],"count":min(len(results),100),"source":"OpenStreetMap"})
+
 
 if __name__ == "__main__":
     init_db()
