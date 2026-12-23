@@ -13,6 +13,16 @@ pip install -r requirements.txt
 python app.py
 ```
 
+## Run automated tests
+
+From the `backend` directory, run:
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+The tests cover API health, input validation, emergency handling, Telugu health tips, feedback storage, and nearby-search validation.
+
 API runs at http://127.0.0.1:5000.
 
 ## Environment
