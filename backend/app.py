@@ -34,8 +34,11 @@ Reply in the language used by the user when possible (English or Telugu)."""
 
 
 def db():
-    conn = sqlite3.connect(DB_PATH)
+    if DB_PATH != ":memory:":
+        os.makedirs(os.path.dirname(os.path.abspath(DB_PATH)), exist_ok=True)
+    conn = sqlite3.connect(DB_PATH, timeout=10)
     conn.row_factory = sqlite3.Row
+    conn.execute("PRAGMA foreign_keys = ON")
     return conn
 
 
@@ -44,10 +47,11 @@ def init_db():
         conn.execute("""
             CREATE TABLE IF NOT EXISTS feedback (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
-                message TEXT NOT NULL,
+                message TEXT NOT NULL CHECK(length(message) BETWEEN 1 AND 1000),
                 created_at TEXT NOT NULL
             )
         """)
+        conn.execute("PRAGMA journal_mode = WAL")
 
 
 def emergency_match(text):
@@ -242,6 +246,8 @@ def nearby_care():
  return jsonify({"results":results[:100],"count":min(len(results),100),"source":"OpenStreetMap"})
 
 
+# Initialise persistent storage when imported by Gunicorn as well as when run locally.
+init_db()
+
 if __name__ == "__main__":
-    init_db()
     app.run(host="0.0.0.0", port=int(os.getenv("PORT", "5000")))
