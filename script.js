@@ -102,3 +102,40 @@ if (appointmentForm) {
     window.location.href = "https://wa.me/" + hospitalNumber + "?text=" + encodeURIComponent(message);
   });
 }
+
+
+/* Quick access: search nearby care using the browser's location permission. */
+const locationButton = document.querySelector("#use-my-location");
+if (locationButton) {
+  locationButton.addEventListener("click", () => {
+    if (!("geolocation" in navigator)) {
+      mapMessage.textContent = "Location is not available in this browser. Enter your town or PIN code instead.";
+      mapResult.hidden = false;
+      return;
+    }
+
+    locationButton.disabled = true;
+    locationButton.textContent = "Finding location…";
+    navigator.geolocation.getCurrentPosition(
+      (position) => {
+        const { latitude, longitude } = position.coords;
+        const service = careKind.value;
+        const query = `${service} near ${latitude},${longitude}`;
+        mapLink.href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
+        mapMessage.textContent = "Nearby results are based on your device location. Google Maps will show available listings; check details before travelling.";
+        mapLink.textContent = "Open nearby results in Google Maps ↗";
+        mapResult.hidden = false;
+        locationButton.disabled = false;
+        locationButton.textContent = "Use my location";
+        mapLink.focus();
+      },
+      () => {
+        mapMessage.textContent = "We couldn't access your location. Allow location permission or enter your town, village, or PIN code instead.";
+        mapResult.hidden = false;
+        locationButton.disabled = false;
+        locationButton.textContent = "Use my location";
+      },
+      { enableHighAccuracy: false, timeout: 10000, maximumAge: 60000 }
+    );
+  });
+}
