@@ -139,3 +139,46 @@ if (locationButton) {
     );
   });
 }
+
+
+// Simple demo sign-in: session-only greeting, not identity verification or secure authentication.
+const quickLoginForm = document.querySelector("#quick-login-form");
+const loginWelcome = document.querySelector("#login-welcome");
+const loginStatus = document.querySelector("#login-status");
+const loginNameInput = document.querySelector("#login-name");
+const loginMobileInput = document.querySelector("#login-mobile");
+function showDemoLogin() {
+  const savedName = sessionStorage.getItem("sahaayaDemoName");
+  if (!savedName) return;
+  quickLoginForm.hidden = true;
+  loginWelcome.hidden = false;
+  document.querySelector("#login-welcome-title").textContent = "Welcome, " + savedName;
+}
+if (quickLoginForm) {
+  try { showDemoLogin(); } catch (_) {
+    loginStatus.textContent = "Session storage is unavailable in this browser. You can still use Sahaaya without signing in.";
+  }
+  quickLoginForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    if (!quickLoginForm.reportValidity()) return;
+    const name = loginNameInput.value.trim();
+    const mobile = loginMobileInput.value.replace(/[^0-9]/g, "");
+    if (name.length < 2 || mobile.length < 10 || mobile.length > 15) {
+      loginStatus.textContent = "Enter a valid name and mobile number.";
+      return;
+    }
+    try {
+      sessionStorage.setItem("sahaayaDemoName", name);
+      showDemoLogin();
+    } catch (_) {
+      loginStatus.textContent = "This browser does not allow session storage. You can continue using the website without signing in.";
+    }
+  });
+  document.querySelector("#login-logout").addEventListener("click", () => {
+    try { sessionStorage.removeItem("sahaayaDemoName"); } catch (_) {}
+    quickLoginForm.reset();
+    quickLoginForm.hidden = false;
+    loginWelcome.hidden = true;
+    loginStatus.textContent = "You have signed out of this browser session.";
+  });
+}
