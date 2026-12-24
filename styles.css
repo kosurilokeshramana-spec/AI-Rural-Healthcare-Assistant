@@ -1496,3 +1496,76 @@ h1 span {
 .appointment-form .button { min-height: 46px; cursor: pointer; }
 .appointment-note { color: var(--muted); font-size: 13px; line-height: 1.6; margin: 12px 0 0; }
 @media (max-width: 620px) { .appointment-section { padding-block: 38px; } .appointment-form { padding: 18px; } .appointment-grid { grid-template-columns: 1fr; } .appointment-field-wide { grid-column: auto; } }
+
+
+/* Easy-access quick actions */
+.quick-actions {
+  position: sticky;
+  z-index: 20;
+  bottom: 12px;
+  display: flex;
+  width: fit-content;
+  max-width: calc(100% - 28px);
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 0 auto 14px;
+  padding: 8px;
+  border: 1px solid #dce5dc;
+  border-radius: 999px;
+  background: rgba(255,255,255,.96);
+  box-shadow: 0 8px 28px rgba(25,55,38,.14);
+  backdrop-filter: blur(10px);
+}
+.quick-actions a {
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  justify-content: center;
+  padding: 9px 15px;
+  border-radius: 999px;
+  background: #eaf1e9;
+  color: #214f40;
+  font-size: 12px;
+  font-weight: 750;
+  text-decoration: none;
+}
+.quick-actions a:last-child {
+  background: #f8e9e5;
+  color: #873f35;
+}
+.quick-actions a:focus-visible,
+.location-button:focus-visible {
+  outline: 3px solid #bc7938;
+  outline-offset: 3px;
+}
+.location-button {
+  min-height: 43px;
+  margin-left: 4px;
+  cursor: pointer;
+}
+.location-button:disabled {
+  cursor: wait;
+  opacity: .65;
+}
+@media (max-width: 620px) {
+  .quick-actions {
+    position: fixed;
+    right: 8px;
+    bottom: 8px;
+    left: 8px;
+    width: auto;
+    max-width: none;
+    margin: 0;
+    gap: 5px;
+    padding: 6px;
+  }
+  .quick-actions a {
+    min-height: 42px;
+    flex: 1 1 auto;
+    padding: 8px 10px;
+    font-size: 11px;
+  }
+  body { padding-bottom: 68px; }
+  .location-button { width: 100%; margin: 5px 0 0; }
+}
