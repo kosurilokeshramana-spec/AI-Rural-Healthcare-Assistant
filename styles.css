@@ -1682,3 +1682,20 @@ h1 span {
 .emergency-source-note a { color: var(--green-dark); font-weight: 700; }
 @media (max-width: 800px) { .emergency-number-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 620px) { .emergency-number-grid { grid-template-columns: 1fr; } .emergency-number-card { min-height: 94px; } }
+
+
+/* Sahaaya quick demo login */
+.login-section { border-top: 1px solid var(--line); }
+.login-card { max-width: 620px; margin: 0 auto; padding: 30px; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+.login-heading { margin-bottom: 22px; }
+.login-heading h2 { margin: 0 0 9px; }
+.login-heading p:last-child { color: var(--muted); line-height: 1.6; }
+.quick-login-form { display: grid; gap: 10px; }
+.quick-login-form label { color: var(--ink); font-size: 13px; font-weight: 700; }
+.quick-login-form input { min-height: 48px; width: 100%; padding: 10px 12px; border: 1px solid #aebbb2; border-radius: 6px; font: inherit; }
+.quick-login-form button { margin-top: 8px; }
+.login-status { margin: 5px 0 0; color: var(--muted); font-size: 12px; line-height: 1.65; }
+.login-welcome h3 { margin: 0 0 8px; }
+.login-welcome p { color: var(--muted); }
+.nav-login { font-weight: 800; }
+@media (max-width: 620px) { .login-card { padding: 21px; } }
