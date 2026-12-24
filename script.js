@@ -60,3 +60,45 @@ careSearch.addEventListener("submit", (event) => {
 });
 
 document.querySelector("#current-year").textContent = String(new Date().getFullYear());
+
+
+const appointmentForm = document.querySelector("#appointment-form");
+if (appointmentForm) {
+  const appointmentDate = document.querySelector("#appointment-date");
+  const today = new Date();
+  const localToday = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+  appointmentDate.min = localToday;
+
+  appointmentForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    if (!appointmentForm.reportValidity()) return;
+
+    const hospital = document.querySelector("#appointment-hospital").value;
+    const hospitalNumber = document.querySelector("#hospital-whatsapp").value.replace(/\D/g, "");
+    const patientName = document.querySelector("#patient-name").value.trim();
+    const patientMobile = document.querySelector("#patient-mobile").value.trim();
+    const department = document.querySelector("#appointment-department").value.trim();
+    const date = appointmentDate.value;
+    const time = document.querySelector("#appointment-time").value;
+    const extra = document.querySelector("#appointment-message").value.trim();
+
+    if (hospitalNumber.length < 10 || hospitalNumber.length > 15) {
+      document.querySelector("#appointment-status").textContent = "Enter the hospital's full WhatsApp number, including country code (10–15 digits).";
+      document.querySelector("#hospital-whatsapp").focus();
+      return;
+    }
+
+    const message = [
+      "Sahaaya appointment request",
+      "Hospital: " + hospital,
+      "Patient: " + patientName,
+      "Patient mobile: " + patientMobile,
+      "Department: " + department,
+      "Preferred date: " + date,
+      "Preferred time: " + time,
+      extra ? "Additional message: " + extra : ""
+    ].filter(Boolean).join("\n");
+    document.querySelector("#appointment-status").textContent = "WhatsApp is opening. Review the details and press Send to deliver your request.";
+    window.location.href = "https://wa.me/" + hospitalNumber + "?text=" + encodeURIComponent(message);
+  });
+}
