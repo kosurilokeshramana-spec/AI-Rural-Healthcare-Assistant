@@ -74,22 +74,24 @@ body{background:linear-gradient(180deg,#f7f8ff 0%,#f1fbfa 48%,#fff8ef 100%);colo
 <section class="medicine" id="medicines"><div class="medicinebox"><span class="eyebrow">MEDICINE & PHARMACY INFORMATION</span><h2>Learn about medicines safely</h2><p>Different problems can have many causes, and the right treatment depends on the person. These examples help you prepare questions for a doctor or pharmacist—they are not diagnoses or treatment recommendations.</p><div class="medgrid"><article class="meditem"><h3>Fever or headache</h3><p>Ask a qualified pharmacist or clinician what options may be appropriate. Mention other medicines, allergies, pregnancy, and existing health conditions.</p></article><article class="meditem"><h3>Cough, cold, or sore throat</h3><p>Ask whether an assessment is needed and which symptom relief is suitable. Seek urgent care for severe breathing difficulty or rapidly worsening symptoms.</p></article><article class="meditem"><h3>Stomach upset or pain</h3><p>Describe where it hurts, when it began, and other symptoms. A pharmacist can advise whether self-care is appropriate or medical review is needed.</p></article></div><div class="pharmacy"><h3>Find care across Andhra Pradesh</h3><p>Search by any Andhra Pradesh district, town, or village. The map search can find listings across the state; choose a specific place for more useful nearby results. Confirm the address, hours, and availability before travelling.</p><label for="care-area">Your town, village, or district</label><datalist id="ap-locations"><option value="Amaravati, Andhra Pradesh"><option value="Anantapur, Andhra Pradesh"><option value="Bhimavaram, Andhra Pradesh"><option value="Chittoor, Andhra Pradesh"><option value="Eluru, Andhra Pradesh"><option value="Guntur, Andhra Pradesh"><option value="Kadapa, Andhra Pradesh"><option value="Kakinada, Andhra Pradesh"><option value="Kurnool, Andhra Pradesh"><option value="Machilipatnam, Andhra Pradesh"><option value="Madanapalle, Andhra Pradesh"><option value="Nandyal, Andhra Pradesh"><option value="Nellore, Andhra Pradesh"><option value="Ongole, Andhra Pradesh"><option value="Rajamahendravaram, Andhra Pradesh"><option value="Srikakulam, Andhra Pradesh"><option value="Tirupati, Andhra Pradesh"><option value="Vijayawada, Andhra Pradesh"><option value="Visakhapatnam, Andhra Pradesh"><option value="Vizianagaram, Andhra Pradesh"></datalist><input id="care-area" list="ap-locations" value="" placeholder="Type or choose a town / district" style="display:block;width:100%;max-width:520px;padding:12px;margin:8px 0 14px;border:1px solid #dce8d8;border-radius:10px;font:inherit"><div style="display:flex;gap:12px;flex-wrap:wrap"><a href="#" data-care="hospital">Find hospitals ↗</a><a href="#" data-care="clinic">Find clinics and health centres ↗</a><a href="#" data-care="pharmacy">Find pharmacies ↗</a></div><p style="font-size:12px">Searches work for any location in Andhra Pradesh. Your entered place is sent to Google Maps only when you choose a link.</p></div><p><strong>Medicine safety:</strong> Do not start, stop, share, or change a medicine based only on this website. Check the label and ask a licensed doctor or pharmacist about dose, interactions, side effects, and use during pregnancy or for children.</p></div></section>
 <section class="appointment-section" id="appointments">
  <div class="appointment-panel">
-  <span class="eyebrow">APPOINTMENTS & WHATSAPP CONSULTATION</span>
-  <h2>Request a doctor appointment</h2>
-  <p class="appointment-intro">Share your preferred appointment details. When the clinic's WhatsApp number is configured, Sahaaya will prepare a message for you to review and send. This is a request, not a confirmed booking.</p>
+  <span class="eyebrow">HOSPITAL APPOINTMENTS & WHATSAPP</span>
+  <h2>Request a hospital appointment</h2>
+  <p class="appointment-intro">Choose the hospital you want to contact. Your request will be addressed only to that hospital's WhatsApp number. The hospital must confirm availability; this is not an automatic booking.</p>
   <form id="sahaaya-appointment-form">
    <div class="appointment-grid">
+    <div class="appointment-field full"><label for="appt-hospital">Hospital / clinic name *</label><input id="appt-hospital" name="hospital" maxlength="120" required placeholder="Enter the hospital name"></div>
+    <div class="appointment-field full"><label for="appt-hospital-wa">Hospital's official WhatsApp number (with country code) *</label><input id="appt-hospital-wa" name="hospitalWhatsapp" type="tel" inputmode="tel" pattern="[0-9+() -]{10,18}" maxlength="18" required placeholder="+91 9876543210"><small>Enter the official number published by the selected hospital. Sahaaya cannot verify it.</small></div>
     <div class="appointment-field"><label for="appt-name">Patient name *</label><input id="appt-name" name="name" autocomplete="name" maxlength="80" required></div>
     <div class="appointment-field"><label for="appt-age">Age *</label><input id="appt-age" name="age" type="number" min="0" max="120" required></div>
     <div class="appointment-field"><label for="appt-mobile">Your mobile number *</label><input id="appt-mobile" name="mobile" type="tel" inputmode="tel" autocomplete="tel" pattern="[0-9+() -]{8,18}" maxlength="18" required></div>
     <div class="appointment-field"><label for="appt-service">Department / consultation *</label><select id="appt-service" name="service" required><option value="">Choose a service</option><option>General consultation</option><option>Paediatrics</option><option>Women's health</option><option>Skin and hair</option><option>Orthopaedics</option><option>Other / not sure</option></select></div>
     <div class="appointment-field"><label for="appt-date">Preferred date *</label><input id="appt-date" name="date" type="date" required></div>
     <div class="appointment-field"><label for="appt-time">Preferred time *</label><select id="appt-time" name="time" required><option value="">Choose a time</option><option>Morning</option><option>Afternoon</option><option>Evening</option></select></div>
-    <div class="appointment-field full"><label for="appt-reason">Reason for visit (optional — avoid sharing sensitive details)</label><textarea id="appt-reason" name="reason" maxlength="500" placeholder="Briefly describe what you need help with"></textarea></div>
+    <div class="appointment-field full"><label for="appt-reason">Consultation message (optional)</label><textarea id="appt-reason" name="reason" maxlength="300" placeholder="Briefly state why you want an appointment. Do not include medical records."></textarea></div>
    </div>
-   <div class="appointment-actions"><button class="btn primary" type="submit">Continue to WhatsApp →</button><a class="btn secondary" href="#chat">Ask a general health question</a></div>
+   <div class="appointment-actions"><button class="btn primary" type="submit">Continue to selected hospital on WhatsApp →</button></div>
    <p class="appointment-status" id="appointment-status" aria-live="polite"></p>
-   <p class="appointment-privacy">Privacy: the details you enter are placed into a WhatsApp message only after you press Continue. Review the message before sending. Do not include medical records, passwords, payment details, or urgent/emergency information. WhatsApp opening does not mean the clinic has received or confirmed your request.</p>
+   <p class="appointment-privacy">Your details are placed in a WhatsApp message only after you press the button. Review and send it yourself. The request goes to the selected number only. Verify it is the hospital's official number. The hospital must reply to confirm the appointment. Do not use this for emergencies.</p>
   </form>
  </div>
 </section>
@@ -103,35 +105,32 @@ document.querySelectorAll('[data-care]').forEach(function(link){link.addEventLis
  const form=document.getElementById("sahaaya-appointment-form");
  if(!form)return;
  const status=document.getElementById("appointment-status");
- const minDate=new Date();minDate.setMinutes(minDate.getMinutes()-minDate.getTimezoneOffset());
- document.getElementById("appt-date").min=minDate.toISOString().slice(0,10);
+ const dateInput=document.getElementById("appt-date");
+ const today=new Date();today.setMinutes(today.getMinutes()-today.getTimezoneOffset());
+ dateInput.min=today.toISOString().slice(0,10);
  form.addEventListener("submit",function(event){
   event.preventDefault();
-  const number=String(window.SAHAAYA_WHATSAPP_NUMBER||"").replace(/\D/g,"");
-  if(!number||number.length<10){
-   status.textContent="WhatsApp destination is not configured yet. The clinic can add its WhatsApp number in api-config.js (SAHAAYA_WHATSAPP_NUMBER) when ready.";
-   return;
-  }
   const values=new FormData(form);
+  const number=String(values.get("hospitalWhatsapp")||"").replace(/\\D/g,"");
+  if(number.length<10||number.length>15){status.textContent="Enter a valid hospital WhatsApp number with country code.";return;}
   const lines=[
-   "Sahaaya appointment request",
+   "Sahaaya hospital appointment request",
+   "Hospital: "+String(values.get("hospital")).trim(),
    "Patient: "+values.get("name"),
    "Age: "+values.get("age"),
-   "Mobile: "+values.get("mobile"),
+   "Patient mobile: "+values.get("mobile"),
    "Department: "+values.get("service"),
    "Preferred date: "+values.get("date"),
    "Preferred time: "+values.get("time")
   ];
   const reason=String(values.get("reason")||"").trim();
-  if(reason)lines.push("Reason: "+reason);
-  lines.push("Please confirm availability. I understand this is only a request until the clinic confirms it.");
-  const url="https://wa.me/"+number+"?text="+encodeURIComponent(lines.join("\n"));
+  if(reason)lines.push("Consultation message: "+reason);
+  lines.push("Please contact the patient to confirm availability. This is a request, not a confirmed booking.");
+  const url="https://wa.me/"+number+"?text="+encodeURIComponent(lines.join("\\n"));
   const opened=window.open(url,"_blank","noopener,noreferrer");
-  if(!opened)status.textContent="Your browser blocked the WhatsApp window. Allow pop-ups for this site and try again.";
-  else status.textContent="WhatsApp opened. Review your message and press Send; wait for the clinic to confirm your appointment.";
+  status.textContent=opened?"WhatsApp opened for the selected hospital. Review the message and press Send. Wait for hospital confirmation.":"Your browser blocked WhatsApp. Allow pop-ups for this site and try again.";
  });
-})();
-</script>
+})();</script>
 
 <script>
 (function () {
