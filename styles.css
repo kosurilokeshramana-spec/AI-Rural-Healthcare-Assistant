@@ -1583,3 +1583,82 @@ h1 span {
   body { padding-bottom: 68px; }
   .location-button { width: 100%; margin: 5px 0 0; }
 }
+
+
+/* Apollo Pharmacy online medicine access */
+.pharmacy-section {
+  display: grid;
+  grid-template-columns: 1.1fr .9fr;
+  align-items: center;
+  gap: 42px;
+  border-top: 1px solid var(--line);
+}
+.pharmacy-copy h2 {
+  max-width: 560px;
+  margin-bottom: 12px;
+}
+.pharmacy-copy > p:not(.eyebrow) {
+  max-width: 620px;
+  color: var(--muted);
+  line-height: 1.8;
+}
+.pharmacy-steps {
+  display: grid;
+  gap: 8px;
+  margin: 18px 0 22px;
+  padding-left: 21px;
+  color: #48564e;
+  font-size: 13px;
+  line-height: 1.65;
+}
+.pharmacy-order-link {
+  min-height: 46px;
+  width: fit-content;
+}
+.pharmacy-app-link {
+  display: block;
+  width: fit-content;
+  margin-top: 13px;
+  color: var(--green-dark);
+  font-size: 12px;
+  font-weight: 700;
+  text-underline-offset: 3px;
+}
+.pharmacy-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 23px;
+  border: 1px solid #e6c9c0;
+  border-radius: 8px;
+  background: #fcf2ee;
+}
+.pharmacy-alert-icon {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  place-items: center;
+  border-radius: 50%;
+  background: #f3ded7;
+  color: #853f35;
+  font-weight: 800;
+}
+.pharmacy-alert h3 {
+  margin: 1px 0 8px;
+  color: #713d35;
+  font-size: 17px;
+}
+.pharmacy-alert p {
+  margin: 0 0 10px;
+  color: #715b55;
+  font-size: 12px;
+  line-height: 1.7;
+}
+.pharmacy-alert p:last-child { margin-bottom: 0; }
+.pharmacy-alert a { color: #713d35; font-weight: 800; }
+@media (max-width: 620px) {
+  .pharmacy-section { grid-template-columns: 1fr; gap: 24px; }
+  .pharmacy-alert { padding: 18px; }
+  .pharmacy-order-link { width: 100%; justify-content: center; }
+}
