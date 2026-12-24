@@ -334,6 +334,61 @@
         <p class="directory-note"><strong>Not included as a verified Kakinada match:</strong> Surya Global Hospitals. The current lookup did not expose a confirmable Kakinada address, so it is not presented here as a local provider.</p>
       </section>
 
+
+      <section class="section shell appointment-section" id="appointments">
+        <div class="appointment-heading">
+          <p class="eyebrow">Contact a hospital</p>
+          <h2>Request an appointment.</h2>
+          <p>Choose a hospital and send your appointment request through WhatsApp. The hospital must confirm the appointment.</p>
+        </div>
+        <form class="appointment-form" id="appointment-form">
+          <div class="appointment-grid">
+            <div class="appointment-field">
+              <label for="appointment-hospital">Hospital / clinic</label>
+              <select id="appointment-hospital" required>
+                <option value="">Select a hospital</option>
+                <option>Apollo Hospitals, Kakinada</option>
+                <option>Medicover Hospitals - Kakinada</option>
+                <option>Inodaya Hospitals, Kakinada</option>
+                <option>Aruna Multispeciality Hospitals, Kakinada</option>
+                <option>Other hospital / clinic</option>
+              </select>
+            </div>
+            <div class="appointment-field">
+              <label for="hospital-whatsapp">Hospital WhatsApp number (with country code)</label>
+              <input id="hospital-whatsapp" type="tel" inputmode="numeric" placeholder="Example: 919876543210" pattern="[0-9]{10,15}" required>
+            </div>
+            <div class="appointment-field">
+              <label for="patient-name">Patient name</label>
+              <input id="patient-name" type="text" autocomplete="name" required>
+            </div>
+            <div class="appointment-field">
+              <label for="patient-mobile">Patient mobile number</label>
+              <input id="patient-mobile" type="tel" inputmode="tel" autocomplete="tel" pattern="[0-9+ -]{10,16}" required>
+            </div>
+            <div class="appointment-field">
+              <label for="appointment-department">Department / consultation</label>
+              <input id="appointment-department" type="text" placeholder="Example: General physician" required>
+            </div>
+            <div class="appointment-field">
+              <label for="appointment-date">Preferred date</label>
+              <input id="appointment-date" type="date" required>
+            </div>
+            <div class="appointment-field">
+              <label for="appointment-time">Preferred time</label>
+              <input id="appointment-time" type="time" required>
+            </div>
+            <div class="appointment-field appointment-field-wide">
+              <label for="appointment-message">Additional message (optional)</label>
+              <textarea id="appointment-message" rows="3" placeholder="Briefly describe your appointment request. Avoid sharing sensitive medical details."></textarea>
+            </div>
+          </div>
+          <button class="button button-primary" type="submit">Continue to WhatsApp</button>
+          <p class="appointment-note" id="appointment-status" role="status">Your request is sent only to the hospital number you enter. Check the number carefully.</p>
+          <p class="appointment-note">WhatsApp will open with your message ready. You must press Send in WhatsApp. This website does not automatically send, store, or confirm bookings. Do not use this form for emergencies.</p>
+        </form>
+      </section>
+
       <section class="urgent-section" id="urgent-help">
         <div class="shell urgent-inner">
           <div class="urgent-symbol" aria-hidden="true">!</div>
