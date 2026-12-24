@@ -107,7 +107,7 @@ document.querySelectorAll('[data-care]').forEach(function(link){link.addEventLis
  document.getElementById("appt-date").min=minDate.toISOString().slice(0,10);
  form.addEventListener("submit",function(event){
   event.preventDefault();
-  const number=String(window.SAHAAYA_WHATSAPP_NUMBER||"").replace(/\\D/g,"");
+  const number=String(window.SAHAAYA_WHATSAPP_NUMBER||"").replace(/\D/g,"");
   if(!number||number.length<10){
    status.textContent="WhatsApp destination is not configured yet. The clinic can add its WhatsApp number in api-config.js (SAHAAYA_WHATSAPP_NUMBER) when ready.";
    return;
@@ -125,7 +125,7 @@ document.querySelectorAll('[data-care]').forEach(function(link){link.addEventLis
   const reason=String(values.get("reason")||"").trim();
   if(reason)lines.push("Reason: "+reason);
   lines.push("Please confirm availability. I understand this is only a request until the clinic confirms it.");
-  const url="https://wa.me/"+number+"?text="+encodeURIComponent(lines.join("\\n"));
+  const url="https://wa.me/"+number+"?text="+encodeURIComponent(lines.join("\n"));
   const opened=window.open(url,"_blank","noopener,noreferrer");
   if(!opened)status.textContent="Your browser blocked the WhatsApp window. Allow pop-ups for this site and try again.";
   else status.textContent="WhatsApp opened. Review your message and press Send; wait for the clinic to confirm your appointment.";
