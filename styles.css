@@ -1662,3 +1662,23 @@ h1 span {
   .pharmacy-alert { padding: 18px; }
   .pharmacy-order-link { width: 100%; justify-content: center; }
 }
+
+
+/* Emergency helpline directory */
+.emergency-contacts { border-top: 1px solid var(--line); }
+.emergency-contacts-heading { max-width: 700px; margin-bottom: 25px; }
+.emergency-contacts-heading h2 { margin-bottom: 10px; }
+.emergency-contacts-heading > p:last-child { color: var(--muted); line-height: 1.7; }
+.emergency-number-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.emergency-number-card { display: flex; min-height: 112px; align-items: center; justify-content: space-between; gap: 12px; padding: 18px; border: 1px solid var(--line); border-radius: 9px; background: #fff; }
+.emergency-number-card h3 { margin: 0 0 5px; color: var(--ink); font-size: 14px; }
+.emergency-number-card p { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.5; }
+.emergency-number-card a { display: inline-flex; min-width: 83px; min-height: 44px; align-items: center; justify-content: center; padding: 9px 12px; border-radius: 6px; background: var(--green); color: #fff; font-size: 13px; font-weight: 800; text-decoration: none; white-space: nowrap; }
+.emergency-number-card a:hover { background: var(--green-dark); }
+.emergency-number-card a:focus-visible { outline: 3px solid #bc7938; outline-offset: 3px; }
+.emergency-number-card.emergency-primary { border-color: #dfb8af; background: #fcf2ee; }
+.emergency-number-card.emergency-primary a { background: #913f35; }
+.emergency-source-note { margin: 18px 0 0; color: var(--muted); font-size: 11px; line-height: 1.6; }
+.emergency-source-note a { color: var(--green-dark); font-weight: 700; }
+@media (max-width: 800px) { .emergency-number-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 620px) { .emergency-number-grid { grid-template-columns: 1fr; } .emergency-number-card { min-height: 94px; } }
